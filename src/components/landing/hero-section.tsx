@@ -14,22 +14,18 @@ export function HeroSection() {
         {/* TOP HERO HEADER AREA */}
         <div className="text-center max-w-3xl mx-auto space-y-5 mb-12">
           
-          {/* Main Display Headline */}
-          <ScrollReveal variant="fade-up" delay={50} duration={900}>
-            <h1 className="text-4xl sm:text-6xl lg:text-6xl font-black text-[#1C1C1E] tracking-tight leading-[1.1]">
-              Kelola Endorsement KOL <br />
-              <span className="bg-gradient-to-r from-[#7C3AED] via-[#EC4899] to-[#5B6EF5] bg-clip-text text-transparent">
-                Lebih Terstruktur.
-              </span>
-            </h1>
-          </ScrollReveal>
+          {/* Main Display Headline: tanpa ScrollReveal supaya langsung terlihat sebelum JavaScript jalan */}
+          <h1 className="text-4xl sm:text-6xl lg:text-6xl font-black text-[#1C1C1E] tracking-tight leading-[1.1]">
+            Kelola Endorsement KOL <br />
+            <span className="bg-gradient-to-r from-[#7C3AED] via-[#EC4899] to-[#5B6EF5] bg-clip-text text-transparent">
+              Lebih Terstruktur.
+            </span>
+          </h1>
 
           {/* Subtitle */}
-          <ScrollReveal variant="fade-up" delay={200} duration={900}>
-            <p className="text-sm sm:text-base text-[#8E8E93] max-w-2xl mx-auto font-normal leading-relaxed">
-              Catat kontak KOL, atur alokasi budget, pantau alur negosiasi, dan hitung ROI otomatis — semua di satu tempat.
-            </p>
-          </ScrollReveal>
+          <p className="text-sm sm:text-base text-[#8E8E93] max-w-2xl mx-auto font-normal leading-relaxed">
+            Catat kontak KOL, atur alokasi budget, pantau alur negosiasi, dan hitung ROI otomatis — semua di satu tempat.
+          </p>
 
           {/* Action CTAs */}
           <ScrollReveal variant="fade-up" delay={350} duration={900}>

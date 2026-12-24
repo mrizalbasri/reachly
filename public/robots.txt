@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reachly.web.id/sitemap.xml

@@ -30,6 +30,9 @@ import { PipelineHistoryModal } from '../../components/pipeline/pipeline-history
 import { useToast } from '../../components/ui/toast'
 
 export const Route = createFileRoute('/pipeline/')({
+  head: () => ({
+    meta: [{ title: 'Pipeline Proyek | Reachly' }, { name: 'robots', content: 'noindex, follow' }],
+  }),
   component: PipelinePage,
 })
 

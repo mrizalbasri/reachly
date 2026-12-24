@@ -6,7 +6,7 @@
 
 Platform Manajemen Kerja Sama Influencer/KOL & Campaign ROI Analytics
 
-**[🔗 Coba demo langsung](https://reachly-mocha-ten.vercel.app)** — tanpa login, data fiktif, read-only
+**[🔗 Coba demo langsung](https://reachly.web.id)** — tanpa login, data fiktif, read-only
 
 [![codecov](https://codecov.io/gh/mrizalbasri/reachly/graph/badge.svg)](https://codecov.io/gh/mrizalbasri/reachly)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue.svg)](https://www.typescriptlang.org/)

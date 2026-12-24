@@ -15,6 +15,9 @@ import { useToast } from '../../components/ui/toast'
 import { getFollowerTier, FOLLOWER_TIERS, type FollowerTier } from '../../utils/validations'
 
 export const Route = createFileRoute('/kol-directory/')({
+  head: () => ({
+    meta: [{ title: 'Direktori KOL | Reachly' }, { name: 'robots', content: 'noindex, follow' }],
+  }),
   component: KolDirectoryPage,
 })
 
