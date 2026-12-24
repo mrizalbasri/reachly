@@ -9,7 +9,7 @@ import { TestimonialsSection } from '../components/landing/testimonials-section'
 import { CtaBannerSection } from '../components/landing/cta-banner-section'
 import { LandingFooter } from '../components/landing/landing-footer'
 
-const SITE_URL = 'https://reachly-mocha-ten.vercel.app/'
+const SITE_URL = 'https://reachly.web.id/'
 const TITLE = 'Reachly — Platform Manajemen Kerja Sama Influencer/KOL'
 const DESCRIPTION =
   'Kelola kerja sama influencer (KOL) dari pencarian, negosiasi, dan budget sampai ROI dalam satu tempat. Coba demo Reachly tanpa login.'

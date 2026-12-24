@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://reachly-mocha-ten.vercel.app/sitemap.xml
+Sitemap: https://reachly.web.id/sitemap.xml
