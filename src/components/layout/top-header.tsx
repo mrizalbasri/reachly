@@ -1,4 +1,4 @@
-import { useLocation } from '@tanstack/react-router'
+import { useLocation, useNavigate } from '@tanstack/react-router'
 import { Menu, Search } from 'lucide-react'
 import { NotificationBell } from './notification-bell'
 
@@ -8,6 +8,7 @@ interface TopHeaderProps {
 
 export default function TopHeader({ onMobileMenuOpen }: TopHeaderProps) {
   const location = useLocation()
+  const navigate = useNavigate()
   const currentPath = location.pathname
 
   const getPageTitle = (path: string) => {
@@ -40,14 +41,24 @@ export default function TopHeader({ onMobileMenuOpen }: TopHeaderProps) {
 
         {/* Right: Global Search & User Controls */}
         <div className="flex items-center gap-3">
-          <div className="relative hidden sm:block">
+          <form
+            role="search"
+            className="relative hidden sm:block"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const q = String(new FormData(e.currentTarget).get('q') ?? '').trim()
+              navigate({ to: '/kol-directory', search: { q } })
+            }}
+          >
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8E8E93]" />
             <input
-              type="text"
-              placeholder="Cari KOL atau campaign..."
+              type="search"
+              name="q"
+              aria-label="Cari KOL"
+              placeholder="Cari nama KOL, lalu Enter"
               className="pl-9 pr-4 py-1.5 text-xs bg-[#FBFBFC] border border-[#EEEEF0] rounded-full w-52 md:w-64 focus:outline-none focus:bg-white focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED] transition-all shadow-2xs"
             />
-          </div>
+          </form>
 
           <NotificationBell />
         </div>

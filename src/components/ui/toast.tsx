@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useCallback } from 'react'
 import { CheckCircle2, AlertCircle, Info, AlertTriangle, X } from 'lucide-react'
+import { DEMO_ERROR } from '../../utils/demo'
 
 export type ToastType = 'success' | 'error' | 'info' | 'warning'
 
@@ -14,7 +15,8 @@ export interface ToastItem {
 interface ToastContextValue {
   toast: (item: Omit<ToastItem, 'id'>) => void
   success: (title: string, message?: string) => void
-  error: (title: string, message?: string) => void
+  /** Isi `err` untuk aksi yang mengubah data, supaya penolakan mode demo tidak tampil sebagai kegagalan. */
+  error: (title: string, message?: string, err?: unknown) => void
   info: (title: string, message?: string) => void
   warning: (title: string, message?: string) => void
 }
@@ -47,7 +49,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     [toast]
   )
   const error = useCallback(
-    (title: string, message?: string) => toast({ type: 'error', title, message }),
+    (title: string, message?: string, err?: unknown) =>
+      err instanceof Error && err.message === DEMO_ERROR
+        ? toast({ type: 'info', title: 'Mode Demo', message: 'Perubahan tidak disimpan karena ini hanya demo.' })
+        : toast({ type: 'error', title, message }),
     [toast]
   )
   const info = useCallback(

@@ -92,7 +92,7 @@ function CampaignsPage() {
       fetchCampaigns()
     } catch (err) {
       console.error(err)
-      toast.error('Gagal Membuat Kampanye', 'Terjadi kesalahan saat menyimpan kampanye baru.')
+      toast.error('Gagal Membuat Kampanye', 'Terjadi kesalahan saat menyimpan kampanye baru.', err)
     }
   }
 
@@ -104,7 +104,7 @@ function CampaignsPage() {
       fetchCampaigns()
     } catch (err) {
       console.error(err)
-      toast.error('Gagal Menghapus Kampanye', 'Tidak dapat menghapus kampanye.')
+      toast.error('Gagal Menghapus Kampanye', 'Tidak dapat menghapus kampanye.', err)
     }
   }
 

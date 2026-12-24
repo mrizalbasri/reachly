@@ -76,7 +76,7 @@ export function PerformanceModal({ isOpen, onClose, onSuccess, item }: Performan
       console.error(err)
       const msg = err?.message || 'Gagal menyimpan data performa'
       setError(msg)
-      toast.error('Gagal Menyimpan', msg)
+      toast.error('Gagal Menyimpan', msg, err)
     } finally {
       setLoading(false)
     }

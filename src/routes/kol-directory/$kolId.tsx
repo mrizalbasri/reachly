@@ -6,6 +6,7 @@ import { getKolById, deleteKol } from '../../server/kol'
 import { createPipelineEntry } from '../../server/pipeline'
 import { Button } from '../../components/ui/button'
 import { Card } from '../../components/ui/card'
+import { useToast } from '../../components/ui/toast'
 
 export const Route = createFileRoute('/kol-directory/$kolId')({
   head: () => ({
@@ -33,6 +34,7 @@ function formatIDR(val: string | number | null | undefined): string {
 }
 
 function KolDetailPage() {
+  const toast = useToast()
   const { kolId } = Route.useParams()
   const navigate = useNavigate()
   const [kol, setKol] = useState<any>(null)
@@ -60,6 +62,7 @@ function KolDetailPage() {
       navigate({ to: '/pipeline' })
     } catch (err) {
       console.error(err)
+      toast.error('Gagal Menambahkan', 'Terjadi kesalahan saat menambahkan KOL ke pipeline.', err)
     } finally {
       setAddingPipeline(false)
     }
@@ -72,6 +75,7 @@ function KolDetailPage() {
       navigate({ to: '/kol-directory' })
     } catch (err) {
       console.error(err)
+      toast.error('Gagal Menghapus', 'Tidak dapat menghapus data KOL.', err)
     }
   }
 

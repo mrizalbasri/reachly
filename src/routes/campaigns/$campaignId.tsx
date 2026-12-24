@@ -98,7 +98,7 @@ function CampaignDetailPage() {
       loadData()
     } catch (err) {
       console.error(err)
-      toast.error('Gagal Alokasi', 'Terjadi kesalahan saat mengalokasikan KOL.')
+      toast.error('Gagal Alokasi', 'Terjadi kesalahan saat mengalokasikan KOL.', err)
     }
   }
 
@@ -112,7 +112,7 @@ function CampaignDetailPage() {
       loadData()
     } catch (err) {
       console.error(err)
-      toast.error('Gagal Menghapus', 'Tidak dapat menghapus KOL dari kampanye.')
+      toast.error('Gagal Menghapus', 'Tidak dapat menghapus KOL dari kampanye.', err)
     }
   }
 

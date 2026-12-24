@@ -7,7 +7,6 @@ import {
   BarChart2,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
   X,
 } from 'lucide-react'
 
@@ -144,27 +143,6 @@ export default function Sidebar({
             )
           })}
         </nav>
-      </div>
-
-      {/* Bottom Footer Info */}
-      <div className="p-3 border-t border-[#EEEEF0]/80 space-y-2">
-        {!isCollapsed ? (
-          <div className="bg-gradient-to-br from-[#7C3AED]/5 to-[#EC4899]/5 border border-[#7C3AED]/15 rounded-xl p-3">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#7C3AED] mb-1">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Reachly Pro</span>
-            </div>
-            <p className="text-[11px] text-[#8E8E93] leading-relaxed">
-              Manajemen KOL & Campaign tanpa batas.
-            </p>
-          </div>
-        ) : (
-          <div className="flex justify-center">
-            <div className="w-8 h-8 rounded-lg bg-[#7C3AED]/10 flex items-center justify-center text-[#7C3AED]" title="Reachly Pro Active">
-              <Sparkles className="w-4 h-4" />
-            </div>
-          </div>
-        )}
       </div>
     </div>
   )
