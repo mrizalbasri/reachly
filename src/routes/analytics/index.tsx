@@ -27,6 +27,9 @@ import { downloadCSV, downloadExcel, printPDFReport } from '../../utils/export'
 import { useToast } from '../../components/ui/toast'
 
 export const Route = createFileRoute('/analytics/')({
+  head: () => ({
+    meta: [{ title: 'Analisis ROI | Reachly' }, { name: 'robots', content: 'noindex, follow' }],
+  }),
   component: AnalyticsPage,
 })
 

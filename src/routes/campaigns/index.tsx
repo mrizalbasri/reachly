@@ -10,6 +10,9 @@ import { useToast } from '../../components/ui/toast'
 import { campaignSchema } from '../../utils/validations'
 
 export const Route = createFileRoute('/campaigns/')({
+  head: () => ({
+    meta: [{ title: 'Kampanye | Reachly' }, { name: 'robots', content: 'noindex, follow' }],
+  }),
   component: CampaignsPage,
 })
 

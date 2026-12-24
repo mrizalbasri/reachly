@@ -8,6 +8,9 @@ import { Button } from '../../components/ui/button'
 import { Card } from '../../components/ui/card'
 
 export const Route = createFileRoute('/kol-directory/$kolId')({
+  head: () => ({
+    meta: [{ title: 'Detail KOL | Reachly' }, { name: 'robots', content: 'noindex, follow' }],
+  }),
   component: KolDetailPage,
 })
 

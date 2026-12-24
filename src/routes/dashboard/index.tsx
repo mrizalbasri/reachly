@@ -8,6 +8,9 @@ import { Button } from '../../components/ui/button'
 import { Badge } from '../../components/ui/badge'
 
 export const Route = createFileRoute('/dashboard/')({
+  head: () => ({
+    meta: [{ title: 'Dasbor | Reachly' }, { name: 'robots', content: 'noindex, follow' }],
+  }),
   component: DashboardPage,
 })
 

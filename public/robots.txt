@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reachly-mocha-ten.vercel.app/sitemap.xml

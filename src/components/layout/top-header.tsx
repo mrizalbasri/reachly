@@ -32,9 +32,9 @@ export default function TopHeader({ onMobileMenuOpen }: TopHeaderProps) {
           </button>
 
           <div className="flex flex-col">
-            <h1 className="text-sm md:text-base font-bold text-[#1C1C1E] tracking-tight">
+            <p className="text-sm md:text-base font-bold text-[#1C1C1E] tracking-tight">
               {getPageTitle(currentPath)}
-            </h1>
+            </p>
           </div>
         </div>
 

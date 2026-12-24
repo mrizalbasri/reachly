@@ -14,6 +14,9 @@ import { downloadCSV, downloadExcel, printPDFReport } from '../../utils/export'
 import { useToast } from '../../components/ui/toast'
 
 export const Route = createFileRoute('/campaigns/$campaignId')({
+  head: () => ({
+    meta: [{ title: 'Detail Kampanye | Reachly' }, { name: 'robots', content: 'noindex, follow' }],
+  }),
   component: CampaignDetailPage,
 })
 
