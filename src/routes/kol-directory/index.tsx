@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { Plus, Search, Users, Eye, Kanban, Trash2, CheckCircle2, Download, Printer, FileSpreadsheet } from 'lucide-react'
 
 import { getKols, deleteKol } from '../../server/kol'
@@ -18,6 +18,9 @@ export const Route = createFileRoute('/kol-directory/')({
   head: () => ({
     meta: [{ title: 'Direktori KOL | Reachly' }, { name: 'robots', content: 'noindex, follow' }],
   }),
+  // `q` dikirim dari kotak pencarian di header
+  validateSearch: (search: Record<string, unknown>): { q?: string } =>
+    search.q == null ? {} : { q: String(search.q) },
   component: KolDirectoryPage,
 })
 
@@ -37,7 +40,9 @@ function KolDirectoryPage() {
   const toast = useToast()
   const [kolsList, setKolsList] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
-  const [search, setSearch] = useState('')
+  const { q } = Route.useSearch()
+  const navigate = useNavigate()
+  const [search, setSearch] = useState(q ?? '')
   const [niche, setNiche] = useState('all')
   const [platform, setPlatform] = useState('all')
   const [tierFilter, setTierFilter] = useState<FollowerTier>('all')
@@ -57,6 +62,13 @@ function KolDirectoryPage() {
     }
   }
 
+  // Pindahkan `q` ke kolom pencarian, lalu bersihkan URL supaya kata yang sama bisa dicari lagi
+  useEffect(() => {
+    if (q === undefined) return
+    setSearch(q)
+    navigate({ to: '/kol-directory', search: {}, replace: true })
+  }, [q])
+
   useEffect(() => {
     fetchKols()
   }, [search, niche, platform])
@@ -74,7 +86,7 @@ function KolDirectoryPage() {
       setTimeout(() => setAddedPipelineId(null), 2500)
     } catch (err) {
       console.error(err)
-      toast.error('Gagal', 'Terjadi kesalahan saat menambahkan KOL ke pipeline.')
+      toast.error('Gagal', 'Terjadi kesalahan saat menambahkan KOL ke pipeline.', err)
     }
   }
 
@@ -86,7 +98,7 @@ function KolDirectoryPage() {
       fetchKols()
     } catch (err) {
       console.error(err)
-      toast.error('Gagal Menghapus', 'Tidak dapat menghapus data KOL.')
+      toast.error('Gagal Menghapus', 'Tidak dapat menghapus data KOL.', err)
     }
   }
 

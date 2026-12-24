@@ -1,4 +1,5 @@
 import { createCsrfMiddleware, createMiddleware, createStart } from '@tanstack/react-start'
+import { DEMO_ERROR } from './utils/demo'
 
 const csrfMiddleware = createCsrfMiddleware({
   filter: (context) => context.handlerType === 'serverFn',
@@ -8,7 +9,7 @@ const csrfMiddleware = createCsrfMiddleware({
 // ditolak. Jangan dilepas sebelum ada autentikasi di server. `pnpm dev` tetap bisa edit.
 const demoReadOnlyMiddleware = createMiddleware({ type: 'function' }).server(({ next, method }) => {
   if (import.meta.env.PROD && method !== 'GET') {
-    throw new Error('Mode demo: perubahan data dinonaktifkan.')
+    throw new Error(DEMO_ERROR)
   }
   return next()
 })

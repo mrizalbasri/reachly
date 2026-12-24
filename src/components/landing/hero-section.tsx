@@ -88,7 +88,7 @@ export function HeroSection() {
                   </div>
                   <div className="flex justify-between text-[10px] text-[#8E8E93] font-medium pt-1">
                     <span>Terpakai: Rp 35.000.000</span>
-                    <span className="text-emerald-600 font-bold">Sisa: Rp 15M</span>
+                    <span className="text-emerald-600 font-bold">Sisa: Rp 15 jt</span>
                   </div>
                 </div>
               </div>
@@ -172,17 +172,17 @@ export function HeroSection() {
                 <div className="space-y-2">
                   <div className="p-2.5 rounded-xl bg-[#FBFBFC] border border-[#EEEEF0] flex items-center justify-between text-xs hover:border-purple-300 hover:scale-[1.02] transition-all">
                     <div className="font-bold text-[#1C1C1E]">@nadya.demo</div>
-                    <div className="text-[10px] font-bold text-[#7C3AED]">Rp 15M</div>
+                    <div className="text-[10px] font-bold text-[#7C3AED]">Rp 15 jt</div>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-[#FBFBFC] border border-[#EEEEF0] flex items-center justify-between text-xs hover:border-purple-300 hover:scale-[1.02] transition-all">
                     <div className="font-bold text-[#1C1C1E]">@radit.demo</div>
-                    <div className="text-[10px] font-bold text-[#7C3AED]">Rp 25M</div>
+                    <div className="text-[10px] font-bold text-[#7C3AED]">Rp 25 jt</div>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-[#FBFBFC] border border-[#EEEEF0] flex items-center justify-between text-xs hover:border-purple-300 hover:scale-[1.02] transition-all">
                     <div className="font-bold text-[#1C1C1E]">@sari.demo</div>
-                    <div className="text-[10px] font-bold text-[#7C3AED]">Rp 10M</div>
+                    <div className="text-[10px] font-bold text-[#7C3AED]">Rp 10 jt</div>
                   </div>
                 </div>
               </div>

@@ -138,7 +138,7 @@ function PipelinePage() {
         setIsAddOpen(false)
       } catch (e) {
         console.error(e)
-        toast.error('Gagal Menambahkan', 'Terjadi kesalahan saat menambahkan KOL ke pipeline.')
+        toast.error('Gagal Menambahkan', 'Terjadi kesalahan saat menambahkan KOL ke pipeline.', e)
       }
     }
   }
@@ -178,7 +178,7 @@ function PipelinePage() {
         toast.success('Status Diperbarui', `${activeEntry?.kolName || 'KOL'} dipindahkan ke ${newStatus}.`)
       } catch (err) {
         console.error(err)
-        toast.error('Gagal Memperbarui Status', 'Perubahan status tidak tersimpan di server.')
+        toast.error('Gagal Memperbarui Status', 'Perubahan status tidak tersimpan di server.', err)
         fetchEntries()
       }
     }
@@ -196,7 +196,7 @@ function PipelinePage() {
       toast.success('Status Diperbarui', `${activeEntry?.kolName || 'KOL'} dipindahkan ke ${newStatus}.`)
     } catch (err) {
       console.error(err)
-      toast.error('Gagal Memperbarui Status', 'Perubahan status tidak tersimpan di server.')
+      toast.error('Gagal Memperbarui Status', 'Perubahan status tidak tersimpan di server.', err)
       fetchEntries()
     }
   }
@@ -209,7 +209,7 @@ function PipelinePage() {
       fetchEntries()
     } catch (err) {
       console.error(err)
-      toast.error('Gagal Menghapus', 'Tidak dapat menghapus entry pipeline.')
+      toast.error('Gagal Menghapus', 'Tidak dapat menghapus entry pipeline.', err)
     }
   }
 

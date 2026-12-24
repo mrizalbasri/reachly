@@ -80,11 +80,11 @@ export function FeaturesSection() {
                   </div>
                   <div className="p-2.5 rounded-xl bg-white border border-[#EEEEF0] text-center group-hover:scale-105 transition-transform">
                     <div className="text-[9px] font-semibold text-[#8E8E93]">Total Terpakai</div>
-                    <div className="text-xs font-bold text-[#1C1C1E]">Rp 15M</div>
+                    <div className="text-xs font-bold text-[#1C1C1E]">Rp 15 jt</div>
                   </div>
                   <div className="p-2.5 rounded-xl bg-white border border-[#EEEEF0] text-center group-hover:scale-105 transition-transform">
                     <div className="text-[9px] font-semibold text-[#8E8E93]">Sisa Budget</div>
-                    <div className="text-xs font-bold text-emerald-600">Rp 5M</div>
+                    <div className="text-xs font-bold text-emerald-600">Rp 5 jt</div>
                   </div>
                 </div>
               </div>

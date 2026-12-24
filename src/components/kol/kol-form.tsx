@@ -54,7 +54,7 @@ export function KolForm({ onSuccess, onCancel }: KolFormProps) {
     } catch (err: any) {
       const msg = err.message || 'Gagal menambahkan KOL'
       setError(msg)
-      toast.error('Gagal Menyimpan', msg)
+      toast.error('Gagal Menyimpan', msg, err)
     } finally {
       setLoading(false)
     }
