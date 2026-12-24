@@ -226,8 +226,8 @@ function AnalyticsPage() {
 
         {/* Filter & Export Controls */}
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-[#EEEEF0] shadow-xs">
-            <div className="flex items-center gap-1.5 text-xs text-[#8E8E93] pl-2 font-medium">
+          <div className="flex items-center gap-2 w-full sm:w-auto bg-white p-1.5 rounded-2xl border border-[#EEEEF0] shadow-xs">
+            <div className="hidden sm:flex items-center gap-1.5 text-xs text-[#8E8E93] pl-2 font-medium">
               <Filter className="w-3.5 h-3.5 text-[#7C3AED]" />
               <span>Filter:</span>
             </div>
@@ -235,6 +235,7 @@ function AnalyticsPage() {
             <CustomSelect
               value={selectedCampaign}
               onChange={setSelectedCampaign}
+              className="flex-1 min-w-0 sm:flex-none"
               options={[
                 { value: 'all', label: 'Semua Kampanye' },
                 ...campaignList.map((c) => ({ value: c.id, label: c.name })),
@@ -244,6 +245,7 @@ function AnalyticsPage() {
             <CustomSelect
               value={selectedPlatform}
               onChange={setSelectedPlatform}
+              className="flex-1 min-w-0 sm:flex-none"
               options={[
                 { value: 'all', label: 'Semua Platform' },
                 { value: 'Instagram', label: 'Instagram' },

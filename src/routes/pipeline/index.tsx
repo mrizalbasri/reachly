@@ -331,7 +331,7 @@ function KanbanColumn({
   onOpenHistory?: (entry: any) => void
 }) {
   return (
-    <div className="w-full glass-panel rounded-2xl p-3 flex flex-col gap-3 min-h-[500px]">
+    <div className="w-full glass-panel rounded-2xl p-3 flex flex-col gap-3 sm:min-h-[500px]">
       {/* Column Header */}
       <div className="flex items-center justify-between px-0.5">
         <div className="flex items-center gap-1.5">
