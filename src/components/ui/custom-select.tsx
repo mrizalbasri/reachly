@@ -44,7 +44,7 @@ export function CustomSelect({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full text-xs py-1.5 pl-3 pr-8 rounded-xl border border-[#EEEEF0] bg-[#FBFBFC] hover:bg-white text-[#1C1C1E] font-medium cursor-pointer hover:border-[#7C3AED]/40 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 transition-all shadow-2xs flex items-center gap-1.5 justify-between"
+        className="w-full text-xs py-2.5 md:py-1.5 pl-3 pr-8 rounded-xl border border-[#EEEEF0] bg-[#FBFBFC] hover:bg-white text-[#1C1C1E] font-medium cursor-pointer hover:border-[#7C3AED]/40 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 transition-all shadow-2xs flex items-center gap-1.5 justify-between"
       >
         <div className="flex items-center gap-1.5 truncate">
           {icon}
