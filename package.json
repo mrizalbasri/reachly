@@ -18,10 +18,10 @@
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:pull": "drizzle-kit pull",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "db:seed": "tsx src/db/seed.ts"
   },
   "dependencies": {
-    "@clerk/tanstack-react-start": "^1.4.21",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
@@ -35,6 +35,7 @@
     "drizzle-orm": "^0.45.1",
     "h3-v2": "npm:h3@2.0.1-rc.26",
     "lucide-react": "^1.28.0",
+    "nitro": "3.0.261221-rc",
     "pg": "^8.16.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

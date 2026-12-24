@@ -20,7 +20,7 @@ export function DashboardShowcase() {
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-500 animate-pulse" />
-                <span className="text-xs font-semibold text-[#1C1C1E]">Ruang Kerja Privat</span>
+                <span className="text-xs font-semibold text-[#1C1C1E]">Ruang Kerja Reachly</span>
               </div>
             </div>
 

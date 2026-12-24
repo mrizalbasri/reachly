@@ -101,7 +101,7 @@ export const updatePipelineStatus = createServerFn({ method: 'POST' })
     }
   })
 
-export const getPipelineLogs = createServerFn({ method: 'POST' })
+export const getPipelineLogs = createServerFn({ method: 'GET' })
   .validator((input: { pipelineEntryId: string }) => input)
   .handler(async ({ data }) => {
     try {

@@ -23,7 +23,7 @@ export function CtaBannerSection() {
                 </span>
               </h2>
               <p className="text-xs sm:text-sm text-[#8E8E93] leading-relaxed">
-                Bebas biaya pendaftaran. Mulai kelola kerja sama influencer produk Anda dengan lebih terstruktur dan privat.
+                Tanpa perlu daftar akun. Mulai kelola kerja sama influencer produk Anda dengan lebih terstruktur.
               </p>
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3">
                 <Link to="/dashboard">
@@ -41,7 +41,7 @@ export function CtaBannerSection() {
                 <div className="flex items-center justify-between pb-3 border-b border-[#EEEEF0]">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-5 h-5 text-[#7C3AED]" />
-                    <span className="text-xs font-bold text-[#1C1C1E]">Ruang Kerja Privat</span>
+                    <span className="text-xs font-bold text-[#1C1C1E]">Ruang Kerja Reachly</span>
                   </div>
                   <Badge variant="outline" className="text-[10px] bg-emerald-50 text-emerald-600 border-emerald-200">
                     100% Akses Gratis

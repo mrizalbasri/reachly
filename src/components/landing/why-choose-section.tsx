@@ -79,9 +79,9 @@ export function WhyChooseSection() {
               <div className="w-8 h-8 rounded-full bg-pink-100 text-[#EC4899] font-bold text-xs flex items-center justify-center mx-auto mb-3">
                 03
               </div>
-              <h4 className="text-sm font-bold text-[#1C1C1E]">Data 100% Privat</h4>
+              <h4 className="text-sm font-bold text-[#1C1C1E]">Data Terpusat</h4>
               <p className="text-xs text-[#8E8E93] leading-relaxed">
-                Semua angka rate card dan catatan nego hanya dapat diakses oleh akun Anda sendiri.
+                Semua angka rate card dan catatan nego tersimpan rapi di satu tempat.
               </p>
             </div>
           </ScrollReveal>

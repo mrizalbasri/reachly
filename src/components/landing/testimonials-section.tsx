@@ -43,7 +43,7 @@ export function TestimonialsSection() {
               Pengalaman Pengguna Reachly
             </h2>
             <p className="text-xs sm:text-sm text-[#8E8E93] mt-2">
-              Pengalaman pemasar dan pemilik usaha dalam mengelola kerja sama KOL secara teratur.
+              Testimoni berikut adalah contoh fiktif untuk keperluan demo.
             </p>
           </div>
         </ScrollReveal>
