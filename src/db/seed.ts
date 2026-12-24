@@ -12,14 +12,14 @@ const db = drizzle(process.env.DATABASE_URL!, { schema })
 const daysFromNow = (days: number) => new Date(Date.now() + days * 24 * 60 * 60 * 1000)
 
 const kolData = [
-  { name: 'Nadya Contoh', platform: 'Instagram', username: '@nadya.demo', niche: 'Beauty', followers: 420000, engagementRate: '4.2', ratePerPost: '8500000', contact: 'nadya@example.com', notes: 'Fokus ulasan skincare lokal.' },
-  { name: 'Radit Contoh', platform: 'YouTube', username: '@radit.demo', niche: 'Tech', followers: 890000, engagementRate: '5.1', ratePerPost: '18000000', contact: 'radit@example.com', notes: 'Video ulasan gadget mendalam.' },
-  { name: 'Sari Contoh', platform: 'TikTok', username: '@sari.demo', niche: 'Culinary', followers: 1250000, engagementRate: '7.8', ratePerPost: '12000000', contact: 'sari@example.com', notes: 'Konten resep singkat 60 detik.' },
-  { name: 'Bimo Contoh', platform: 'Instagram', username: '@bimo.demo', niche: 'Fitness', followers: 210000, engagementRate: '3.9', ratePerPost: '5000000', contact: 'bimo@example.com', notes: 'Cocok untuk produk olahraga.' },
-  { name: 'Laras Contoh', platform: 'TikTok', username: '@laras.demo', niche: 'Fashion', followers: 675000, engagementRate: '6.4', ratePerPost: '9500000', contact: 'laras@example.com', notes: 'Spesialis konten OOTD.' },
-  { name: 'Dimas Contoh', platform: 'YouTube', username: '@dimas.demo', niche: 'Gaming', followers: 1520000, engagementRate: '5.6', ratePerPost: '22000000', contact: 'dimas@example.com', notes: 'Live streaming tiap akhir pekan.' },
-  { name: 'Putri Contoh', platform: 'Instagram', username: '@putri.demo', niche: 'Parenting', followers: 180000, engagementRate: '4.8', ratePerPost: '4500000', contact: 'putri@example.com', notes: 'Audiens ibu muda.' },
-  { name: 'Yoga Contoh', platform: 'Twitter', username: '@yoga.demo', niche: 'Finance', followers: 95000, engagementRate: '2.7', ratePerPost: '3000000', contact: 'yoga@example.com', notes: 'Utas edukasi keuangan.' },
+  { name: 'Nadya Contoh', platform: 'Instagram', username: 'nadya.demo', niche: 'Beauty', followers: 420000, engagementRate: '4.2', ratePerPost: '8500000', contact: 'nadya@example.com', notes: 'Fokus ulasan skincare lokal.' },
+  { name: 'Radit Contoh', platform: 'YouTube', username: 'radit.demo', niche: 'Tech', followers: 890000, engagementRate: '5.1', ratePerPost: '18000000', contact: 'radit@example.com', notes: 'Video ulasan gadget mendalam.' },
+  { name: 'Sari Contoh', platform: 'TikTok', username: 'sari.demo', niche: 'Culinary', followers: 1250000, engagementRate: '7.8', ratePerPost: '12000000', contact: 'sari@example.com', notes: 'Konten resep singkat 60 detik.' },
+  { name: 'Bimo Contoh', platform: 'Instagram', username: 'bimo.demo', niche: 'Fitness', followers: 210000, engagementRate: '3.9', ratePerPost: '5000000', contact: 'bimo@example.com', notes: 'Cocok untuk produk olahraga.' },
+  { name: 'Laras Contoh', platform: 'TikTok', username: 'laras.demo', niche: 'Fashion', followers: 675000, engagementRate: '6.4', ratePerPost: '9500000', contact: 'laras@example.com', notes: 'Spesialis konten OOTD.' },
+  { name: 'Dimas Contoh', platform: 'YouTube', username: 'dimas.demo', niche: 'Gaming', followers: 1520000, engagementRate: '5.6', ratePerPost: '22000000', contact: 'dimas@example.com', notes: 'Live streaming tiap akhir pekan.' },
+  { name: 'Putri Contoh', platform: 'Instagram', username: 'putri.demo', niche: 'Parenting', followers: 180000, engagementRate: '4.8', ratePerPost: '4500000', contact: 'putri@example.com', notes: 'Audiens ibu muda.' },
+  { name: 'Yoga Contoh', platform: 'Twitter', username: 'yoga.demo', niche: 'Finance', followers: 95000, engagementRate: '2.7', ratePerPost: '3000000', contact: 'yoga@example.com', notes: 'Utas edukasi keuangan.' },
 ]
 
 const campaignData = [
