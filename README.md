@@ -6,6 +6,8 @@
 
 Platform Manajemen Kerja Sama Influencer/KOL & Campaign ROI Analytics
 
+**[🔗 Coba demo langsung](https://reachly-mocha-ten.vercel.app)** — tanpa login, data fiktif, read-only
+
 [![codecov](https://codecov.io/gh/mrizalbasri/reachly/graph/badge.svg)](https://codecov.io/gh/mrizalbasri/reachly)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue.svg)](https://www.typescriptlang.org/)
 [![Framework](https://img.shields.io/badge/Framework-TanStack%20Start-FF4154.svg)](https://tanstack.com/start)
@@ -18,6 +20,16 @@ Platform Manajemen Kerja Sama Influencer/KOL & Campaign ROI Analytics
 ## 📌 Ringkasan Produk
 
 **Reachly** adalah web app terpadu untuk memusatkan seluruh siklus kerja sama dengan Key Opinion Leaders (KOL) / Influencer — dari riset pencarian kandidat, pelacakan status negosiasi via Kanban board, alokasi anggaran kampanye real-time, hingga analisis efisiensi ROI (CPM, CPE, CPV) secara otomatis.
+
+---
+
+## 📸 Tampilan
+
+![Dasbor Reachly](.github/screenshots/dashboard.webp)
+
+| Pipeline Kanban | Analisis ROI |
+| --- | --- |
+| ![Pipeline Kanban](.github/screenshots/pipeline.webp) | ![Analisis ROI](.github/screenshots/analytics.webp) |
 
 ---
 
