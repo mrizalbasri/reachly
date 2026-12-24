@@ -175,11 +175,3 @@ body {
   animation: shimmerSweep 3s infinite;
 }
 
-
-/* Clerk Button Border Overrides */
-.cl-formButtonPrimary {
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-}
-

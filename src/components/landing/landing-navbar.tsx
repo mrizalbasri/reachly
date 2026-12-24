@@ -1,10 +1,7 @@
 import { Link } from '@tanstack/react-router'
-import { useAuth, UserButton } from '@clerk/tanstack-react-start'
 import { Button } from '../ui/button'
 
 export function LandingNavbar() {
-  const { isSignedIn, isLoaded } = useAuth()
-
   const navLinks = [
     { name: 'Beranda', href: '#hero' },
     { name: 'Fitur', href: '#features' },
@@ -43,29 +40,11 @@ export function LandingNavbar() {
 
         {/* Right Action Buttons */}
         <div className="flex items-center gap-2.5">
-          {isLoaded && isSignedIn ? (
-            <>
-              <Link to="/dashboard">
-                <Button size="sm" className="rounded-full text-xs font-bold px-5 py-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white shadow-md shadow-purple-500/20 active:scale-95 transition-all">
-                  Dashboard
-                </Button>
-              </Link>
-              <UserButton />
-            </>
-          ) : (
-            <>
-              <Link to="/sign-in">
-                <Button variant="ghost" size="sm" className="text-xs font-bold text-[#1C1C1E] hover:bg-purple-50 rounded-full px-4">
-                  Masuk
-                </Button>
-              </Link>
-              <Link to="/sign-up">
-                <Button size="sm" className="rounded-full text-xs font-bold px-5 py-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white shadow-md shadow-purple-500/20 active:scale-95 transition-all">
-                  Get Started
-                </Button>
-              </Link>
-            </>
-          )}
+          <Link to="/dashboard">
+            <Button size="sm" className="rounded-full text-xs font-bold px-5 py-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white shadow-md shadow-purple-500/20 active:scale-95 transition-all">
+              Dashboard
+            </Button>
+          </Link>
         </div>
       </div>
     </header>

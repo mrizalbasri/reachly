@@ -19,7 +19,6 @@
   "framework": "react",
   "chosenAddOns": [
     "eslint",
-    "clerk",
     "drizzle"
   ]
 }

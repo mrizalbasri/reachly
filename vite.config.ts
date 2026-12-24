@@ -3,6 +3,7 @@ import { devtools } from '@tanstack/devtools-vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { nitro } from 'nitro/vite'
 
 export default defineConfig(({ mode }) => ({
   resolve: { tsconfigPaths: true },
@@ -10,6 +11,7 @@ export default defineConfig(({ mode }) => ({
     ...(mode === 'development' ? [devtools()] : []),
     tailwindcss(),
     tanstackStart(),
+    ...(mode === 'production' ? [nitro()] : []),
     viteReact(),
   ],
 }))

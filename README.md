@@ -28,7 +28,6 @@ Platform Manajemen Kerja Sama Influencer/KOL & Campaign ROI Analytics
 - **Manajemen Kampanye & Budget** — Pemantauan alokasi anggaran kampanye dan sisa dana secara real-time.
 - **Analisis Performa & ROI** — Penghitungan otomatis metrik CPM, CPE, dan CPV beserta papan peringkat efisiensi KOL.
 - **Ekspor Laporan Lanjutan** — Cetak dokumen PDF serta ekspor data ke Excel (.xlsx) dan CSV.
-- **Autentikasi Multi-Tenant** — Integrasi Clerk Authentication & Clerk Organizations.
 
 ---
 
@@ -43,7 +42,6 @@ Platform Manajemen Kerja Sama Influencer/KOL & Campaign ROI Analytics
 ┌────────────────────────────▼────────────────────────────┐
 │              TanStack Start Server Layer                │
 │    - Business Logic & Zod Schema Validation             │
-│    - Clerk Authentication & Multi-Tenant Session        │
 └────────────────────────────┬────────────────────────────┘
                              │ Drizzle ORM
 ┌────────────────────────────▼────────────────────────────┐
@@ -61,5 +59,4 @@ Platform Manajemen Kerja Sama Influencer/KOL & Campaign ROI Analytics
 | **Routing** | TanStack Router (Type-Safe) |
 | **Styling** | Tailwind CSS v4 & Lucide Icons |
 | **Database & ORM** | Drizzle ORM & PostgreSQL |
-| **Autentikasi** | Clerk (`@clerk/tanstack-react-start`) |
 | **Testing & CI/CD** | Vitest & Codecov (GitHub Actions) |

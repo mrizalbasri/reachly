@@ -1,6 +1,5 @@
 import { useLocation } from '@tanstack/react-router'
 import { Menu, Search } from 'lucide-react'
-import HeaderUser from '../../integrations/clerk/header-user'
 import { NotificationBell } from './notification-bell'
 
 interface TopHeaderProps {
@@ -51,10 +50,6 @@ export default function TopHeader({ onMobileMenuOpen }: TopHeaderProps) {
           </div>
 
           <NotificationBell />
-
-          <div className="pl-2 border-l border-[#EEEEF0]">
-            <HeaderUser />
-          </div>
         </div>
       </div>
     </header>

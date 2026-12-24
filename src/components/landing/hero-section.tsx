@@ -27,7 +27,7 @@ export function HeroSection() {
           {/* Subtitle */}
           <ScrollReveal variant="fade-up" delay={200} duration={900}>
             <p className="text-sm sm:text-base text-[#8E8E93] max-w-2xl mx-auto font-normal leading-relaxed">
-              Catat kontak KOL, atur alokasi budget, pantau alur negosiasi, dan hitung ROI otomatis — semua tersimpan privat di akun Anda.
+              Catat kontak KOL, atur alokasi budget, pantau alur negosiasi, dan hitung ROI otomatis — semua di satu tempat.
             </p>
           </ScrollReveal>
 
@@ -40,11 +40,6 @@ export function HeroSection() {
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
-              <Link to="/sign-in">
-                <Button size="lg" variant="outline" className="w-full sm:w-auto rounded-full px-8 py-3.5 text-xs font-extrabold border-[#EEEEF0] bg-white text-[#1C1C1E] hover:bg-[#FBFBFC] shadow-xs hover:scale-105 active:scale-95 transition-all">
-                  Daftar Akun Gratis
-                </Button>
-              </Link>
             </div>
           </ScrollReveal>
 
@@ -53,7 +48,7 @@ export function HeroSection() {
             <div className="flex flex-wrap items-center justify-center gap-y-2 gap-x-6 text-xs text-[#8E8E93] font-medium pt-2">
               <div className="flex items-center gap-1.5 transition-transform hover:scale-105">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>100% Data Privat</span>
+                <span>Satu Dasbor Terpusat</span>
               </div>
               <div className="flex items-center gap-1.5 transition-transform hover:scale-105">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
@@ -133,7 +128,7 @@ export function HeroSection() {
                     <span className="text-purple-600">2</span>
                   </div>
                   <div className="p-2 rounded-lg bg-[#FAFAFC] border border-[#EEEEF0] font-semibold text-[#1C1C1E]">
-                    @tasyafarasya
+                    @sari.demo
                   </div>
                 </div>
 
@@ -144,7 +139,7 @@ export function HeroSection() {
                     <span>3</span>
                   </div>
                   <div className="p-2 rounded-lg bg-amber-50/50 border border-amber-100 font-semibold text-[#1C1C1E]">
-                    @jeromepolin
+                    @radit.demo
                   </div>
                 </div>
 
@@ -155,7 +150,7 @@ export function HeroSection() {
                     <span>3</span>
                   </div>
                   <div className="p-2 rounded-lg bg-emerald-50/50 border border-emerald-100 font-semibold text-[#1C1C1E]">
-                    @rachelvennya
+                    @nadya.demo
                   </div>
                 </div>
               </div>
@@ -174,30 +169,30 @@ export function HeroSection() {
                 <div className="flex items-center justify-between pb-3 border-b border-[#EEEEF0]">
                   <div className="text-xs font-bold text-[#1C1C1E]">Database KOL</div>
                   <Badge variant="outline" className="text-[10px] bg-purple-50 text-[#7C3AED]">
-                    Privat
+                    Contoh
                   </Badge>
                 </div>
 
                 <div className="space-y-2">
                   <div className="p-2.5 rounded-xl bg-[#FBFBFC] border border-[#EEEEF0] flex items-center justify-between text-xs hover:border-purple-300 hover:scale-[1.02] transition-all">
-                    <div className="font-bold text-[#1C1C1E]">@rachelvennya</div>
+                    <div className="font-bold text-[#1C1C1E]">@nadya.demo</div>
                     <div className="text-[10px] font-bold text-[#7C3AED]">Rp 15M</div>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-[#FBFBFC] border border-[#EEEEF0] flex items-center justify-between text-xs hover:border-purple-300 hover:scale-[1.02] transition-all">
-                    <div className="font-bold text-[#1C1C1E]">@jeromepolin</div>
+                    <div className="font-bold text-[#1C1C1E]">@radit.demo</div>
                     <div className="text-[10px] font-bold text-[#7C3AED]">Rp 25M</div>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-[#FBFBFC] border border-[#EEEEF0] flex items-center justify-between text-xs hover:border-purple-300 hover:scale-[1.02] transition-all">
-                    <div className="font-bold text-[#1C1C1E]">@tasyafarasya</div>
+                    <div className="font-bold text-[#1C1C1E]">@sari.demo</div>
                     <div className="text-[10px] font-bold text-[#7C3AED]">Rp 10M</div>
                   </div>
                 </div>
               </div>
 
               <div className="pt-4 border-t border-[#EEEEF0] text-center">
-                <span className="text-[10px] text-[#8E8E93]">100% Bebas Akses Pihak Luar</span>
+                <span className="text-[10px] text-[#8E8E93]">Data contoh untuk demo</span>
               </div>
             </div>
           </ScrollReveal>
