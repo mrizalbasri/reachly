@@ -32,7 +32,7 @@ export const getPipelineEntries = createServerFn({ method: 'GET' }).handler(asyn
     return entries
   } catch (err) {
     console.error('Error fetching pipeline entries:', err)
-    return []
+    throw new Error('Gagal memuat pipeline')
   }
 })
 
@@ -114,7 +114,7 @@ export const getPipelineLogs = createServerFn({ method: 'GET' })
       return logs
     } catch (err) {
       console.error('Error fetching pipeline logs:', err)
-      return []
+      throw new Error('Gagal memuat riwayat pipeline')
     }
   })
 

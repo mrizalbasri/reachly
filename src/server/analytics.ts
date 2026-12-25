@@ -124,17 +124,6 @@ export const getAnalyticsOverview = createServerFn({ method: 'GET' })
       }
     } catch (err) {
       console.error('Error fetching analytics overview:', err)
-      return {
-        rows: [],
-        summary: {
-          totalViews: 0,
-          totalEngagement: 0,
-          totalConversions: 0,
-          totalBudgetAllocated: 0,
-          avgCpm: '0',
-          avgCpe: '0',
-          avgCpv: '0',
-        },
-      }
+      throw new Error('Gagal memuat data analisis')
     }
   })

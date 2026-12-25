@@ -18,6 +18,7 @@ import {
 import { getAnalyticsOverview } from '../../server/analytics'
 import { getCampaigns } from '../../server/campaigns'
 import { Card } from '../../components/ui/card'
+import { LoadError } from '../../components/ui/load-error'
 import { Button } from '../../components/ui/button'
 import { Badge } from '../../components/ui/badge'
 import { PerformanceModal } from '../../components/analytics/performance-modal'
@@ -40,6 +41,7 @@ function AnalyticsPage() {
   const [selectedCampaign, setSelectedCampaign] = useState('all')
   const [selectedPlatform, setSelectedPlatform] = useState('all')
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -47,6 +49,7 @@ function AnalyticsPage() {
 
   const loadAnalytics = async () => {
     setLoading(true)
+    setLoadError(false)
     try {
       const overview = await getAnalyticsOverview({
         data: {
@@ -60,7 +63,7 @@ function AnalyticsPage() {
       setCampaignList(camps)
     } catch (err) {
       console.error(err)
-      toast.error('Gagal Memuat Data', 'Terjadi kesalahan saat memuat data analisis ROI.')
+      setLoadError(true)
     } finally {
       setLoading(false)
     }
@@ -209,6 +212,7 @@ function AnalyticsPage() {
     toast.info('Menyiapkan Cetak PDF', 'Jendela laporan cetak/PDF telah dibuka.')
   }
 
+  if (loadError) return <LoadError onRetry={loadAnalytics} />
 
   return (
     <div className="flex flex-col gap-6">

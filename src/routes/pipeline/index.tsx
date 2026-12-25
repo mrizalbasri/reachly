@@ -24,6 +24,7 @@ import {
 import { getKols } from '../../server/kol'
 import { Button } from '../../components/ui/button'
 import { Card } from '../../components/ui/card'
+import { LoadError } from '../../components/ui/load-error'
 import { Badge } from '../../components/ui/badge'
 import { Dialog } from '../../components/ui/dialog'
 import { PipelineHistoryModal } from '../../components/pipeline/pipeline-history-modal'
@@ -67,6 +68,7 @@ function PipelinePage() {
   const toast = useToast()
   const [entries, setEntries] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
   const [activeCard, setActiveCard] = useState<any | null>(null)
   const [isAddOpen, setIsAddOpen] = useState(false)
   const [availableKols, setAvailableKols] = useState<any[]>([])
@@ -90,12 +92,13 @@ function PipelinePage() {
 
   const fetchEntries = async () => {
     setLoading(true)
+    setLoadError(false)
     try {
       const data = await getPipelineEntries()
       setEntries(data)
     } catch (err) {
       console.error(err)
-      toast.error('Gagal Memuat Pipeline', 'Terjadi kesalahan saat mengambil data pipeline.')
+      setLoadError(true)
     } finally {
       setLoading(false)
     }
@@ -240,6 +243,8 @@ function PipelinePage() {
       {/* Kanban Board */}
       {loading ? (
         <div className="py-12 text-center text-xs text-[#8E8E93]">Memuat data Pipeline...</div>
+      ) : loadError ? (
+        <LoadError onRetry={fetchEntries} />
       ) : (
         <DndContext
           sensors={sensors}

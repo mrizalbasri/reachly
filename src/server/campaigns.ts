@@ -23,7 +23,7 @@ export const getCampaigns = createServerFn({ method: 'GET' }).handler(async () =
     return result
   } catch (err) {
     console.error('Error fetching campaigns:', err)
-    return []
+    throw new Error('Gagal memuat kampanye')
   }
 })
 
@@ -35,7 +35,7 @@ export const getCampaignById = createServerFn({ method: 'GET' })
       return result[0] || null
     } catch (err) {
       console.error('Error fetching campaign by id:', err)
-      return null
+      throw new Error('Gagal memuat detail kampanye')
     }
   })
 
@@ -97,7 +97,7 @@ export const getCampaignKols = createServerFn({ method: 'GET' })
       return result
     } catch (err) {
       console.error('Error fetching campaign KOLs:', err)
-      return []
+      throw new Error('Gagal memuat KOL kampanye')
     }
   })
 

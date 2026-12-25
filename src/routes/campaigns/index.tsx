@@ -4,6 +4,7 @@ import { Plus, Megaphone, Calendar, Trash2, Eye } from 'lucide-react'
 import { getCampaigns, createCampaign, deleteCampaign } from '../../server/campaigns'
 import { Button } from '../../components/ui/button'
 import { Card } from '../../components/ui/card'
+import { LoadError } from '../../components/ui/load-error'
 import { Dialog } from '../../components/ui/dialog'
 import { Input } from '../../components/ui/input'
 import { useToast } from '../../components/ui/toast'
@@ -32,6 +33,7 @@ function CampaignsPage() {
   const toast = useToast()
   const [campaignsList, setCampaignsList] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
 
   // Form states
@@ -42,12 +44,13 @@ function CampaignsPage() {
 
   const fetchCampaigns = async () => {
     setLoading(true)
+    setLoadError(false)
     try {
       const data = await getCampaigns()
       setCampaignsList(data)
     } catch (err) {
       console.error(err)
-      toast.error('Gagal Memuat Kampanye', 'Terjadi kesalahan saat mengambil daftar kampanye.')
+      setLoadError(true)
     } finally {
       setLoading(false)
     }
@@ -131,6 +134,8 @@ function CampaignsPage() {
       {/* Campaigns Listing */}
       {loading ? (
         <div className="py-12 text-center text-xs text-[#8E8E93]">Memuat data kampanye...</div>
+      ) : loadError ? (
+        <LoadError onRetry={fetchCampaigns} />
       ) : campaignsList.length === 0 ? (
         <Card className="py-16 text-center flex flex-col items-center justify-center gap-3">
           <div className="w-12 h-12 rounded-full bg-purple-50 text-[#7C3AED] flex items-center justify-center">

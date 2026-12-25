@@ -5,6 +5,7 @@ import { getCampaignById, getCampaignKols, allocateKolToCampaign, removeKolFromC
 import { getKols } from '../../server/kol'
 import { Button } from '../../components/ui/button'
 import { Card } from '../../components/ui/card'
+import { LoadError } from '../../components/ui/load-error'
 import { Dialog } from '../../components/ui/dialog'
 import { Input } from '../../components/ui/input'
 import { Badge } from '../../components/ui/badge'
@@ -28,6 +29,7 @@ function CampaignDetailPage() {
   const [campaignKolsList, setCampaignKolsList] = useState<any[]>([])
   const [availableKols, setAvailableKols] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
   
   // Modal State Alokasi
   const [isOpen, setIsOpen] = useState(false)
@@ -52,6 +54,7 @@ function CampaignDetailPage() {
 
   const loadData = async () => {
     setLoading(true)
+    setLoadError(false)
     try {
       const [cData, ckData, kData] = await Promise.all([
         getCampaignById({ data: campaignId }),
@@ -66,7 +69,7 @@ function CampaignDetailPage() {
       setAvailableKols(kData.filter((k: any) => !allocatedIds.has(k.id)))
     } catch (err) {
       console.error(err)
-      toast.error('Gagal Memuat Data', 'Tidak dapat mengambil detail kampanye.')
+      setLoadError(true)
     } finally {
       setLoading(false)
     }
@@ -119,6 +122,8 @@ function CampaignDetailPage() {
   if (loading) {
     return <div className="py-12 text-center text-xs text-[#8E8E93]">Memuat detail kampanye...</div>
   }
+
+  if (loadError) return <LoadError onRetry={loadData} />
 
   if (!campaign) {
     return (

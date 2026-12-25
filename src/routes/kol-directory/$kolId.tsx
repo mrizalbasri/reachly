@@ -6,6 +6,7 @@ import { getKolById, deleteKol } from '../../server/kol'
 import { createPipelineEntry } from '../../server/pipeline'
 import { Button } from '../../components/ui/button'
 import { Card } from '../../components/ui/card'
+import { LoadError } from '../../components/ui/load-error'
 import { useToast } from '../../components/ui/toast'
 
 export const Route = createFileRoute('/kol-directory/$kolId')({
@@ -39,19 +40,24 @@ function KolDetailPage() {
   const navigate = useNavigate()
   const [kol, setKol] = useState<any>(null)
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
   const [addingPipeline, setAddingPipeline] = useState(false)
 
-  useEffect(() => {
-    async function loadData() {
-      try {
-        const data = await getKolById({ data: kolId })
-        setKol(data)
-      } catch (err) {
-        console.error(err)
-      } finally {
-        setLoading(false)
-      }
+  const loadData = async () => {
+    setLoading(true)
+    setLoadError(false)
+    try {
+      const data = await getKolById({ data: kolId })
+      setKol(data)
+    } catch (err) {
+      console.error(err)
+      setLoadError(true)
+    } finally {
+      setLoading(false)
     }
+  }
+
+  useEffect(() => {
     loadData()
   }, [kolId])
 
@@ -82,6 +88,8 @@ function KolDetailPage() {
   if (loading) {
     return <div className="py-12 text-center text-xs text-[#8E8E93]">Memuat data detail KOL...</div>
   }
+
+  if (loadError) return <LoadError onRetry={loadData} />
 
   if (!kol) {
     return (

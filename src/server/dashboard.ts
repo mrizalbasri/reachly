@@ -75,13 +75,6 @@ export const getDashboardStats = createServerFn({ method: 'GET' }).handler(async
     }
   } catch (err) {
     console.error('Error fetching dashboard stats:', err)
-    return {
-      totalKols: 0,
-      activeCampaignsCount: 0,
-      totalBudgetAllocated: '0',
-      totalCampaignsBudget: '0',
-      soonestDeadlines: [],
-      activeCampaigns: [],
-    }
+    throw new Error('Gagal memuat ringkasan dasbor')
   }
 })
