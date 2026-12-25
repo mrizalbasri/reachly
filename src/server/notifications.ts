@@ -87,9 +87,6 @@ export const getNotificationAlerts = createServerFn({ method: 'GET' }).handler(a
     }
   } catch (err) {
     console.error('Error fetching notification alerts:', err)
-    return {
-      alerts: [],
-      unreadCount: 0,
-    }
+    throw new Error('Gagal memuat peringatan')
   }
 })

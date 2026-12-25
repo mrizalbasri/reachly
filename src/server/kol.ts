@@ -44,7 +44,7 @@ export const getKols = createServerFn({ method: 'GET' })
       return result
     } catch (err) {
       console.error('Error fetching KOLs:', err)
-      return []
+      throw new Error('Gagal memuat daftar KOL')
     }
   })
 
@@ -56,7 +56,7 @@ export const getKolById = createServerFn({ method: 'GET' })
       return result[0] || null
     } catch (err) {
       console.error('Error fetching KOL by id:', err)
-      return null
+      throw new Error('Gagal memuat detail KOL')
     }
   })
 

@@ -6,6 +6,7 @@ import { getKols, deleteKol } from '../../server/kol'
 import { createPipelineEntry } from '../../server/pipeline'
 import { Button } from '../../components/ui/button'
 import { Card } from '../../components/ui/card'
+import { LoadError } from '../../components/ui/load-error'
 import { Dialog } from '../../components/ui/dialog'
 import { KolForm } from '../../components/kol/kol-form'
 import { CustomSelect } from '../../components/ui/custom-select'
@@ -40,6 +41,7 @@ function KolDirectoryPage() {
   const toast = useToast()
   const [kolsList, setKolsList] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
   const { q } = Route.useSearch()
   const navigate = useNavigate()
   const [search, setSearch] = useState(q ?? '')
@@ -51,12 +53,13 @@ function KolDirectoryPage() {
 
   const fetchKols = async () => {
     setLoading(true)
+    setLoadError(false)
     try {
       const data = await getKols({ data: { search, niche, platform } })
       setKolsList(data)
     } catch (err) {
       console.error(err)
-      toast.error('Gagal Memuat KOL', 'Terjadi kesalahan saat memuat direktori KOL.')
+      setLoadError(true)
     } finally {
       setLoading(false)
     }
@@ -294,7 +297,7 @@ function KolDirectoryPage() {
           <div className="pt-3 border-t border-[#EEEEF0]/80">
             <div className="flex items-center justify-between text-xs text-[#8E8E93]">
               <span>Total Hasil:</span>
-              <span className="font-semibold text-[#7C3AED] bg-purple-50 px-2 py-0.5 rounded-full">{filteredKolsList.length} KOL</span>
+              <span className="font-semibold text-[#7C3AED] bg-purple-50 px-2 py-0.5 rounded-full">{loadError ? '–' : `${filteredKolsList.length} KOL`}</span>
             </div>
           </div>
         </aside>
@@ -305,6 +308,8 @@ function KolDirectoryPage() {
       {/* KOL Table / Grid */}
       {loading ? (
         <div className="py-12 text-center text-xs text-[#8E8E93]">Memuat data KOL...</div>
+      ) : loadError ? (
+        <LoadError onRetry={fetchKols} />
       ) : filteredKolsList.length === 0 ? (
         <Card className="py-16 text-center flex flex-col items-center justify-center gap-3">
           <div className="w-12 h-12 rounded-full bg-purple-50 text-[#7C3AED] flex items-center justify-center">

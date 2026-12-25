@@ -19,15 +19,20 @@ export function PipelineHistoryModal({
 }: PipelineHistoryModalProps) {
   const [logs, setLogs] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
 
   useEffect(() => {
     if (isOpen && pipelineEntryId) {
       setLoading(true)
+      setLoadError(false)
       getPipelineLogs({ data: { pipelineEntryId } })
         .then((res) => {
           setLogs(res || [])
         })
-        .catch((err) => console.error(err))
+        .catch((err) => {
+          console.error(err)
+          setLoadError(true)
+        })
         .finally(() => setLoading(false))
     }
   }, [isOpen, pipelineEntryId])
@@ -59,6 +64,8 @@ export function PipelineHistoryModal({
             <Clock className="w-6 h-6 animate-spin text-indigo-600 mb-2" />
             <p className="text-xs">Memuat riwayat...</p>
           </div>
+        ) : loadError ? (
+          <p className="text-center py-10 text-xs text-slate-500">Gagal memuat riwayat. Tutup lalu buka lagi.</p>
         ) : logs.length === 0 ? (
           <div className="text-center py-10 text-slate-400">
             <FileText className="w-10 h-10 mx-auto mb-2 opacity-50 stroke-[1.5]" />

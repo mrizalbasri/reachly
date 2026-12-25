@@ -4,6 +4,7 @@ import { LayoutDashboard, Users, Megaphone, DollarSign, Calendar, Clock, Chevron
 import { getDashboardStats } from '../../server/dashboard'
 import { getNotificationAlerts, type NotificationAlert } from '../../server/notifications'
 import { Card } from '../../components/ui/card'
+import { LoadError } from '../../components/ui/load-error'
 import { Button } from '../../components/ui/button'
 import { Badge } from '../../components/ui/badge'
 
@@ -31,9 +32,11 @@ function DashboardPage() {
   const [stats, setStats] = useState<any>(null)
   const [alerts, setAlerts] = useState<NotificationAlert[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
 
   const fetchStats = async () => {
     setLoading(true)
+    setLoadError(false)
     try {
       const data = await getDashboardStats()
       setStats(data)
@@ -41,6 +44,7 @@ function DashboardPage() {
       setAlerts(alertsData.alerts || [])
     } catch (err) {
       console.error(err)
+      setLoadError(true)
     } finally {
       setLoading(false)
     }
@@ -49,6 +53,8 @@ function DashboardPage() {
   useEffect(() => {
     fetchStats()
   }, [])
+
+  if (loadError) return <LoadError onRetry={fetchStats} />
 
   if (loading || !stats) {
     return (

@@ -8,16 +8,19 @@ export function NotificationBell() {
   const [alerts, setAlerts] = useState<NotificationAlert[]>([])
   const [unreadCount, setUnreadCount] = useState(0)
   const [loading, setLoading] = useState(false)
+  const [loadError, setLoadError] = useState(false)
   const popoverRef = useRef<HTMLDivElement>(null)
 
   const fetchAlerts = async () => {
     setLoading(true)
+    setLoadError(false)
     try {
       const res = await getNotificationAlerts()
       setAlerts(res.alerts || [])
       setUnreadCount(res.unreadCount || 0)
     } catch (err) {
       console.error(err)
+      setLoadError(true)
     } finally {
       setLoading(false)
     }
@@ -71,6 +74,8 @@ export function NotificationBell() {
           <div className="max-h-80 overflow-y-auto divide-y divide-[#EEEEF0]">
             {loading ? (
               <div className="py-8 text-center text-xs text-[#8E8E93]">Memuat peringatan...</div>
+            ) : loadError ? (
+              <div className="py-8 px-4 text-center text-xs text-[#8E8E93]">Gagal memuat peringatan. Coba buka lagi nanti.</div>
             ) : alerts.length === 0 ? (
               <div className="py-8 px-4 text-center flex flex-col items-center justify-center gap-2">
                 <CheckCircle2 className="w-8 h-8 text-emerald-400" />
